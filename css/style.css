@@ -25,7 +25,8 @@
     box-sizing: border-box;
 }
 
-body, html {
+body,
+html {
     font-family: var(--font-primary);
     background-color: var(--color-white);
     color: var(--color-black-green);
@@ -35,7 +36,10 @@ body, html {
 }
 
 /* --- 3. Typography --- */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
     font-family: var(--font-secondary);
     color: var(--color-black-green);
     margin-bottom: 1rem;
@@ -76,23 +80,27 @@ nav {
     z-index: 1000;
     transition: all var(--transition-speed) ease-in-out;
     color: var(--color-white);
-    background-color: transparent; /* Explicitly start transparent */
+    background-color: transparent;
+    /* Explicitly start transparent */
 }
 
 nav.scrolled {
     background-color: var(--color-black-green);
-    padding: 1rem 5%; /* Shrinks slightly when scrolling */
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    padding: 1rem 5%;
+    /* Shrinks slightly when scrolling */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .logo {
     display: flex;
     align-items: center;
-    z-index: 1100; /* Keeps logo visible above mobile overlay */
+    z-index: 1100;
+    /* Keeps logo visible above mobile overlay */
 }
 
 .logo img {
-    height: 50px; /* Adjust based on your logo size */
+    height: 50px;
+    /* Adjust based on your logo size */
     width: auto;
 }
 
@@ -119,8 +127,8 @@ nav.scrolled {
 /* --- 5. Hero Section --- */
 .hero {
     height: 80vh;
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
-                url('../assets/images/interior/Latoya0033.jpg') no-repeat center center/cover;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('../assets/images/interior/Latoya0033.jpg') no-repeat center center/cover;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -132,7 +140,7 @@ nav.scrolled {
 .hero h1 {
     font-size: 4rem;
     color: var(--color-white);
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 /* --- 6. Sections General --- */
@@ -189,7 +197,7 @@ section {
     opacity: 0;
     transform: translateX(50px);
     transition: all 0.6s ease-in-out;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .review-card.active {
@@ -237,7 +245,8 @@ section {
     }
 
     .nav-links li {
-        opacity: 0; /* Handled by JS animation */
+        opacity: 0;
+        /* Handled by JS animation */
         margin: 1.5rem 0;
     }
 
@@ -247,15 +256,31 @@ section {
 }
 
 /* Burger Animation */
-.toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
-.toggle .line2 { opacity: 0; }
-.toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+.toggle .line1 {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.toggle .line2 {
+    opacity: 0;
+}
+
+.toggle .line3 {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
 
 /* Animation defined in JS */
 @keyframes navLinkFade {
-    from { opacity: 0; transform: translateX(50px); }
-    to { opacity: 1; transform: translateX(0px); }
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0px);
+    }
 }
+
 .logo-img {
     height: 100px;
     width: auto;
@@ -272,11 +297,13 @@ section {
 /* --- MOBILE (Screen width 768px or smaller) --- */
 @media screen and (max-width: 768px) {
     .logo-img {
-        height: 55px; /* Your custom mobile height */
+        height: 55px;
+        /* Your custom mobile height */
     }
 
     .social-icon {
-        height: 32px; /* Keeps icons tap-friendly */
+        height: 32px;
+        /* Keeps icons tap-friendly */
         margin-right: 10px;
     }
 
@@ -287,11 +314,48 @@ section {
         margin-bottom: 20px;
     }
 }
+
 .about-text {
     font-size: 20px;
 }
-#contact{
+
+#contact {
     background-color: #1A1A1A, #1B3022, #4A0E0E;
     justify-content: center;
     align-items: center;
+}
+
+/* Media Query for Mobile Devices (max-width: 768px) */
+@media screen and (max-width: 768px) {
+
+    /* 1. Stack the columns vertically */
+    .about-text {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 40px !important;
+        /* Adds space between the two sections */
+    }
+
+    /* 2. Remove fixed margins and padding that cause squashing */
+    .about-text>div {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+        /* Ensure content takes full width */
+        max-width: 400px;
+        /* Keeps text from getting too wide on tablets */
+    }
+
+    /* 3. Adjust Heading and Text alignment if needed */
+    .about-text h3,
+    .about-text p {
+        text-align: center;
+        /* Often looks cleaner on mobile */
+    }
+
+    /* 4. Ensure images don't overflow */
+    .about-image img {
+        width: 100%;
+        height: auto;
+    }
 }
