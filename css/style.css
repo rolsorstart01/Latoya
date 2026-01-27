@@ -342,8 +342,6 @@ section {
 }
 
 #contact {
-    /* Fixed background: picked the first color. Use a linear-gradient if you want all three */
-    background-color: #1A1A1A, #1B3022, #4A0E0E; 
     display: flex;
     justify-content: center;
     align-items: center;
