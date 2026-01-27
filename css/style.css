@@ -316,46 +316,58 @@ section {
 }
 
 .about-text {
-    font-size: 20px;
+    display: flex;
+    gap: 60px; /* Space between columns */
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.about-card {
+    flex: 1;
+    text-align: left;
+}
+
+.about-image {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+.about-image img {
+    width: 100%; /* Makes both images consistent */
+    max-width: 450px;
+    height: auto;
+    border-radius: 10px;
 }
 
 #contact {
-    background-color: #1A1A1A, #1B3022, #4A0E0E;
+    /* Fixed background: picked the first color. Use a linear-gradient if you want all three */
+    background-color: #1A1A1A, #1B3022, #4A0E0E; 
+    display: flex;
     justify-content: center;
     align-items: center;
+    padding: 40px;
 }
 
-/* Media Query for Mobile Devices (max-width: 768px) */
+/* Responsive Mobile Styles */
 @media screen and (max-width: 768px) {
-
-    /* 1. Stack the columns vertically */
     .about-text {
-        flex-direction: column !important;
-        align-items: center !important;
-        gap: 40px !important;
-        /* Adds space between the two sections */
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
     }
 
-    /* 2. Remove fixed margins and padding that cause squashing */
-    .about-text>div {
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100%;
-        /* Ensure content takes full width */
-        max-width: 400px;
-        /* Keeps text from getting too wide on tablets */
-    }
-
-    /* 3. Adjust Heading and Text alignment if needed */
-    .about-text h3,
-    .about-text p {
+    .about-card {
         text-align: center;
-        /* Often looks cleaner on mobile */
     }
 
-    /* 4. Ensure images don't overflow */
+    .about-image {
+        justify-content: center; /* Centers the image container */
+    }
+
     .about-image img {
-        width: 100%;
-        height: auto;
+        width: 75%; /* <--- Change this % to make images smaller/larger on mobile */
+        min-width: 200px; /* Prevents it from getting TOO tiny on small phones */
     }
 }
