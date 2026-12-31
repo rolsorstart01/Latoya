@@ -369,3 +369,26 @@ section {
         min-width: 200px; /* Prevents it from getting TOO tiny on small phones */
     }
 }
+
+/* ===== Carousels (js/carousel.js): About Us photos and reviews ===== */
+.is-carousel { flex-shrink: 0; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; }
+.is-carousel.is-dragging { cursor: grabbing; }
+.is-carousel:focus-visible { outline: 2px solid var(--color-terracotta); outline-offset: 4px; }
+.is-carousel > .about-slider, .is-carousel > .reviews-track { display: flex; width: auto; animation: none; will-change: transform; }
+.slider-container.is-carousel .about-slider img { flex: 0 0 100%; width: 100%; max-width: none; min-width: 0; border-radius: 0; }
+.reviews-container.is-carousel { height: auto; max-width: 820px; }
+.reviews-container.is-carousel .review-card { position: relative; flex: 0 0 100%; transform: none; pointer-events: auto; padding: 32px 28px; margin: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+.reviews-track { align-items: stretch; padding: 12px 0 20px; }
+.reviews-track .review-card { opacity: .35 !important; transition: opacity .6s ease !important; }
+.reviews-track .review-card.is-active { opacity: 1 !important; }
+.carousel-ui { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px auto 28px; }
+.carousel-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 70vw; }
+.carousel-dot { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+.carousel-dot::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--color-dark-green); opacity: .3; transition: opacity .2s ease, transform .3s cubic-bezier(0.23, 1, 0.32, 1); }
+.carousel-dot[aria-current="true"]::after { opacity: 1; transform: scale(1.35); }
+.carousel-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(31, 37, 32, .2); background: #fff; color: var(--color-black-green); font-size: 1.1rem; cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .14s cubic-bezier(0.23, 1, 0.32, 1); }
+.carousel-btn:active { transform: scale(.96); }
+.carousel-btn:focus-visible, .carousel-dot:focus-visible { outline: 2px solid var(--color-terracotta); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .carousel-btn:hover { background: var(--color-black-green); color: #fff; } }
+@media (max-width: 768px) { .carousel-ui { gap: 10px; } .carousel-dots { gap: 2px; max-width: none; } .carousel-dot { width: 12px; height: 22px; } .carousel-dot::after { inset: 8px 3px; } }
+.is-carousel img { pointer-events: none; -webkit-user-drag: none; }

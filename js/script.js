@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinksItems = document.querySelectorAll('.nav-links li');
     const tabBtns = document.querySelectorAll('.tab-btn');
     const menuContents = document.querySelectorAll('.menu-content');
-    const reviews = document.querySelectorAll('.review-card');
 
     // --- 1. Page & Scroll Logic ---
     // Check if the current page is the Home Page
@@ -99,17 +98,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- 4. Auto-Rotate Reviews Script ---
-    if (reviews.length > 0) {
-        let currentIndex = 0;
-        reviews[0].classList.add('active'); 
-
-        const showNextReview = () => {
-            reviews[currentIndex].classList.remove('active');
-            currentIndex = (currentIndex + 1) % reviews.length;
-            reviews[currentIndex].classList.add('active');
-        };
-
-        setInterval(showNextReview, 4000);
-    }
+    // Reviews: see js/carousel.js (drag, swipe, autoplay).
 });

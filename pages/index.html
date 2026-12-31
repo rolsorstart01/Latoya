@@ -19,7 +19,6 @@
     <link rel="preload" as="image" href="../assets/images/interior/DSC03731-opt.jpg">
     <link rel="preload" as="image" href="../assets/images/interior/DSC03739-opt.jpg">
     <link rel="preload" as="image" href="../assets/images/interior/DSC03743-opt.jpg">
-    <link rel="preload" as="image" href="../assets/images/interior/DSC03747.jpg">
     <style>
         :root {
             --font-primary: 'Outfit', sans-serif;
@@ -276,6 +275,14 @@
             width: 100%;
         }
 
+        /* The slider's wrapper must span the section, or the slider's 60% width has nothing to measure
+           against and collapses to a narrow strip (part of the old glitch). */
+        .about-content > .about-image {
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+        }
+
         /* Slider Container: The "Window" */
         .slider-container {
             width: 60%;
@@ -308,6 +315,10 @@
             width: calc(100% / 9);
             height: 500px;
             /* Fixed height for consistency */
+            max-width: none;
+            min-width: 0;
+            flex-shrink: 0;
+            /* style.css caps .about-image img at 450px, which broke the slide steps */
             object-fit: cover;
             display: block;
         }
@@ -669,6 +680,7 @@
         </div>
     </section>
     <script src="../js/script.js"></script>
+    <script src="../js/carousel.js" defer></script>
 </body>
 
 </html>
